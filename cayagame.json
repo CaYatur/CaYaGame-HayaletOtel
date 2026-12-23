@@ -2,7 +2,7 @@
   "$schema": "https://game.cayadev.com/schema/cayagame-1.json",
   "format": 1,
   "id": "hayalet-otel",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "tr": "Hayalet Otel",
     "en": "Ghost Hotel"
