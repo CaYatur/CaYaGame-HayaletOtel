@@ -39,3 +39,5 @@ html.touch { position: static; pointer-events: auto; } html.touch .ho-vit { bott
 .bind-btn .cap { min-width: 32px; height: 30px; font-size: 14px; } .bind-btn .cap.round { width: 30px; min-width: 30px; }
 .bind-btn:hover .cap { border-color: #fff; } .bind-btn.wait { color: var(--accent-text); font-weight: 600; }
 .gm-key { text-shadow: 0 1px 3px #000, 0 0 6px rgba(0, 0, 0, .8); }
+/* Duyurular oyunun ortasını kapatmaz: üstte, tek satır yüksekliğinde */
+.hud .banner { top: 108px; } .hud .banner b { font-size: clamp(26px, 3.4vw, 44px); letter-spacing: -.03em; } .hud .banner small { margin-top: 4px; font-size: 15px; }
