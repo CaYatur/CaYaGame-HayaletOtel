@@ -1,0 +1,412 @@
+{
+  "$schema": "https://game.cayadev.com/schema/cayagame-1.json",
+  "format": 1,
+  "id": "hayalet-otel",
+  "version": "1.0.0",
+  "name": {
+    "tr": "Hayalet Otel",
+    "en": "Ghost Hotel"
+  },
+  "summary": {
+    "tr": "Karanlık bir otelde kanıt toplayıp hayaletin kim olduğunu bulduğunuz 1-4 kişilik 3D oyun. On hayalet, her gece yeni kat planı.",
+    "en": "A 3D game for 1-4 players: gather evidence in a dark hotel and work out who the ghost is. Ten ghosts and a new floor plan every night."
+  },
+  "descriptionFiles": {
+    "tr": "ABOUT.tr.md",
+    "en": "ABOUT.en.md"
+  },
+  "genre": "Korku",
+  "tags": [
+    "korku",
+    "hayalet",
+    "işbirliği",
+    "3d",
+    "çok oyunculu",
+    "arkadaşlarla",
+    "bölünmüş ekran"
+  ],
+  "languages": {
+    "default": "tr",
+    "supported": [
+      "tr",
+      "en"
+    ],
+    "files": "locales/{lang}.json"
+  },
+  "root": ".",
+  "entry": "index.html",
+  "multiplayer": {
+    "mode": "optional",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "publicRooms": true,
+    "privateRooms": true,
+    "quickJoin": true,
+    "lobby": "hub",
+    "chat": true,
+    "spectators": false,
+    "lateJoin": true,
+    "modes": [
+      {
+        "id": "gece",
+        "name": {
+          "tr": "Gece",
+          "en": "Night"
+        },
+        "maxPlayers": 4
+      }
+    ]
+  },
+  "identity": {
+    "nameField": true,
+    "avatarField": true,
+    "defaultAvatar": "assets/img/avatar.png"
+  },
+  "leaderboards": [
+    {
+      "id": "daily",
+      "name": {
+        "tr": "Günün oteli puanı",
+        "en": "Hotel of the day score"
+      },
+      "order": "desc",
+      "format": "integer",
+      "min": 0,
+      "max": 100000000000
+    },
+    {
+      "id": "fast",
+      "name": {
+        "tr": "En hızlı çözüm",
+        "en": "Fastest solve"
+      },
+      "order": "asc",
+      "format": "time",
+      "min": 30000,
+      "max": 7200000
+    },
+    {
+      "id": "solved",
+      "name": {
+        "tr": "Uğurlanan hayalet",
+        "en": "Ghosts sent off"
+      },
+      "order": "desc",
+      "format": "integer",
+      "min": 0,
+      "max": 1000000
+    },
+    {
+      "id": "stars",
+      "name": {
+        "tr": "Yedi gece yıldızı",
+        "en": "Seven nights stars"
+      },
+      "order": "desc",
+      "format": "integer",
+      "min": 0,
+      "max": 35
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first-night",
+      "name": {
+        "tr": "İlk gece",
+        "en": "First night"
+      },
+      "description": {
+        "tr": "Otelde ilk geceni geçir.",
+        "en": "Spend your first night in the hotel."
+      },
+      "hidden": false
+    },
+    {
+      "id": "first-evidence",
+      "name": {
+        "tr": "İlk ipucu",
+        "en": "First clue"
+      },
+      "description": {
+        "tr": "Kendi aletinle bir kanıt bul.",
+        "en": "Find evidence with your own tool."
+      },
+      "hidden": false
+    },
+    {
+      "id": "first-solve",
+      "name": {
+        "tr": "İyi yolculuklar",
+        "en": "Safe travels"
+      },
+      "description": {
+        "tr": "Bir hayaleti uğurla.",
+        "en": "Send off a ghost."
+      },
+      "hidden": false
+    },
+    {
+      "id": "all-evidence",
+      "name": {
+        "tr": "Tek başına dedektif",
+        "en": "One-person agency"
+      },
+      "description": {
+        "tr": "Bir gecede üç kanıtı da kendin bul.",
+        "en": "Find all three pieces of evidence yourself in one night."
+      },
+      "hidden": false
+    },
+    {
+      "id": "all-alive",
+      "name": {
+        "tr": "Eksiksiz kadro",
+        "en": "Nobody left behind"
+      },
+      "description": {
+        "tr": "Kimse yakalanmadan geceyi çöz.",
+        "en": "Solve a night without anyone being caught."
+      },
+      "hidden": false
+    },
+    {
+      "id": "hidden",
+      "name": {
+        "tr": "Nefesini tut",
+        "en": "Hold your breath"
+      },
+      "description": {
+        "tr": "Avda dolaba saklan ve kurtul.",
+        "en": "Survive a hunt inside a wardrobe."
+      },
+      "hidden": false
+    },
+    {
+      "id": "incense",
+      "name": {
+        "tr": "Tütsü kokusu",
+        "en": "Smell of incense"
+      },
+      "description": {
+        "tr": "Avda hayaleti tütsüyle şaşırt.",
+        "en": "Stun a hunting ghost with incense."
+      },
+      "hidden": false
+    },
+    {
+      "id": "rescue",
+      "name": {
+        "tr": "Geri dön",
+        "en": "Come back"
+      },
+      "description": {
+        "tr": "Yakalanan bir arkadaşını kaldır.",
+        "en": "Raise a friend who was caught."
+      },
+      "hidden": false
+    },
+    {
+      "id": "second-chance",
+      "name": {
+        "tr": "İkinci tahmin",
+        "en": "Second guess"
+      },
+      "description": {
+        "tr": "Yanlış tahminden sonra geceyi çöz.",
+        "en": "Solve a night after a wrong guess."
+      },
+      "hidden": false
+    },
+    {
+      "id": "fast",
+      "name": {
+        "tr": "Hızlı çıkış",
+        "en": "Express checkout"
+      },
+      "description": {
+        "tr": "Bir geceyi 4 dakikadan kısa sürede çöz.",
+        "en": "Solve a night in under 4 minutes."
+      },
+      "hidden": false
+    },
+    {
+      "id": "hard-solve",
+      "name": {
+        "tr": "Gözünü kırpmadan",
+        "en": "Without blinking"
+      },
+      "description": {
+        "tr": "Zor bir geceyi çöz.",
+        "en": "Solve a hard night."
+      },
+      "hidden": false
+    },
+    {
+      "id": "alone",
+      "name": {
+        "tr": "Tek kişilik oda",
+        "en": "Single room"
+      },
+      "description": {
+        "tr": "Hiç arkadaşın olmadan çöz.",
+        "en": "Solve a night with no company at all."
+      },
+      "hidden": false
+    },
+    {
+      "id": "mirror",
+      "name": {
+        "tr": "Sen misin?",
+        "en": "Is that you?"
+      },
+      "description": {
+        "tr": "Aynadaki hayaleti uğurla.",
+        "en": "Send off the Mirror guest."
+      },
+      "hidden": false
+    },
+    {
+      "id": "five-stars",
+      "name": {
+        "tr": "Beş yıldızlı otel",
+        "en": "Five-star hotel"
+      },
+      "description": {
+        "tr": "Bir geceyi beş yıldızla bitir.",
+        "en": "Finish a night with five stars."
+      },
+      "hidden": false
+    },
+    {
+      "id": "daily",
+      "name": {
+        "tr": "Günün konuğu",
+        "en": "Guest of the day"
+      },
+      "description": {
+        "tr": "Günün otelini çöz.",
+        "en": "Solve the hotel of the day."
+      },
+      "hidden": false
+    },
+    {
+      "id": "week",
+      "name": {
+        "tr": "Haftalık vardiya",
+        "en": "A full week"
+      },
+      "description": {
+        "tr": "Yedi gecenin hepsini çöz.",
+        "en": "Solve all seven nights."
+      },
+      "hidden": false
+    },
+    {
+      "id": "online-solve",
+      "name": {
+        "tr": "Birlikte daha cesur",
+        "en": "Braver together"
+      },
+      "description": {
+        "tr": "Çevrimiçi bir geceyi arkadaşınla çöz.",
+        "en": "Solve an online night with a friend."
+      },
+      "hidden": false
+    },
+    {
+      "id": "star",
+      "name": {
+        "tr": "Yıldız araştırmacı",
+        "en": "Star investigator"
+      },
+      "description": {
+        "tr": "Tizemi ya da Kovaru ile bir geceyi çöz.",
+        "en": "Solve a night as Tizemi or Kovaru."
+      },
+      "hidden": false
+    },
+    {
+      "id": "guest-book",
+      "name": {
+        "tr": "Konuk defteri",
+        "en": "Guest book"
+      },
+      "description": {
+        "tr": "On hayaletin onunu da uğurla.",
+        "en": "Send off all ten ghosts."
+      },
+      "hidden": false
+    },
+    {
+      "id": "solves-25",
+      "name": {
+        "tr": "Otel müdürü",
+        "en": "Hotel manager"
+      },
+      "description": {
+        "tr": "25 hayaleti uğurla.",
+        "en": "Send off 25 ghosts."
+      },
+      "hidden": false
+    }
+  ],
+  "cloudSave": true,
+  "media": {
+    "icon": "assets/img/icon-512.png",
+    "cover": "assets/img/cover.webp",
+    "screenshots": [
+      "assets/img/shot-1.webp",
+      "assets/img/shot-2.webp",
+      "assets/img/shot-3.webp",
+      "assets/img/shot-4.webp"
+    ],
+    "accent": "#dc2626"
+  },
+  "display": {
+    "orientation": "landscape",
+    "background": "#0b0b0d"
+  },
+  "input": [
+    "keyboard",
+    "mouse",
+    "gamepad",
+    "touch"
+  ],
+  "permissions": [
+    "fullscreen",
+    "gamepad"
+  ],
+  "ageRating": "everyone",
+  "credits": [
+    {
+      "name": "Çağan Turgut (CaYaDev)",
+      "role": {
+        "tr": "Yapım",
+        "en": "Made by"
+      },
+      "url": "https://cayadev.com"
+    },
+    {
+      "name": "three.js (MIT)",
+      "role": {
+        "tr": "3D çizim kütüphanesi",
+        "en": "3D rendering library"
+      },
+      "url": "https://threejs.org"
+    },
+    {
+      "name": "Geist (Vercel, SIL OFL 1.1)",
+      "role": {
+        "tr": "Yazı tipi",
+        "en": "Typeface"
+      },
+      "url": "https://vercel.com/font"
+    }
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/CaYatur/CaYaGame-HayaletOtel",
+  "releaseNotes": {
+    "tr": "İlk sürüm: on hayalet, yedi gece, günün oteli, aynı cihazda 2, çevrimiçi 4 oyuncu.",
+    "en": "First release: ten ghosts, seven nights, the hotel of the day, 2 players on one device and 4 online."
+  }
+}

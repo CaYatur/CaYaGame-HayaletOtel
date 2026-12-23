@@ -1,0 +1,35 @@
+/* On hayaletin görünüşü: aynı süzülen gövde, her birine otelde yaşadığı günlerden kalan kıyafet. */
+(function (root) {
+  'use strict';
+  const K = root.K, T = root.THREE, HO = root.HO, { P, parts } = HO, { bx, cy, sp, merge } = parts;
+  const TONE = { kapici: ['#a8323a', '#e2b85a'], asci: ['#e6e8ea', '#b9c3cc'], gelin: ['#e9e4f2', '#cfc3e6'], cocuk: ['#6f9fd6', '#e8e2c8'], bekci: ['#33466b', '#c9b24a'], camasirci: ['#8fc0c4', '#eef4f4'], piyanist: ['#26222e', '#e8e4ea'], ayna: ['#b9c6d2', '#8fa3b4'], golge: ['#1b1a26', '#3b3658'], yolcu: ['#8a6b45', '#4b3a2a'] };
+  const lathe = (l, s = 26) => new T.LatheGeometry(l.map((q) => new T.Vector2(q[0], q[1])), s);
+  const EXTRA = {
+    kapici: (a, b) => [P(cy(0.17, 0.18, 0.14, 22), a, 0, 1.86, 0), P(cy(0.185, 0.185, 0.03, 22), b, 0, 1.81, 0), ...[0, 1, 2, 3].flatMap((i) => [P(sp(0.024, 8), b, 0.262 - i * 0.012, 1.3 - i * 0.12, 0.08), P(sp(0.024, 8), b, 0.262 - i * 0.012, 1.3 - i * 0.12, -0.08)])],
+    asci: (a) => [P(cy(0.17, 0.17, 0.16, 22), a, 0, 1.87, 0), P(sp(0.24, 18).scale(1, 0.62, 1), a, 0, 2.03, 0), P(bx(0.03, 0.7, 0.36, 0.01), '#c7ccd2', 0.27, 0.95, 0), P(bx(0.02, 0.36, 0.09), '#dfe6ec', 0.62, 1.32, 0.24, 0, 0, 0.3), P(cy(0.02, 0.02, 0.14, 8), '#4a2f22', 0.53, 1.1, 0.24, 0, 0, 0.3)],
+    gelin: (a, b) => [P(lathe([[0.2, 1.86], [0.27, 1.6], [0.34, 1.2], [0.42, 0.75]], 26), b, -0.05, 0, 0), ...[0, 1, 2, 3, 4, 5].map((i) => P(sp(0.045, 8), ['#d9606b', '#f0e6e6'][i % 2], 0.13 * Math.cos(i * 0.6 - 1.5), 1.86, 0.19 * Math.sin(i * 0.6 - 1.5))), P(sp(0.1, 10), '#b84452', 0.42, 1.08, 0)],
+    cocuk: (a, b) => [P(cy(0.21, 0.24, 0.05, 20), b, 0, 1.82, 0), P(sp(0.2, 16).scale(1, 0.6, 1), b, 0, 1.84, 0), P(sp(0.13, 14), '#d9484f', 0.44, 1.5, -0.3), P(cy(0.006, 0.006, 0.5, 5), '#e8e2c8', 0.44, 1.15, -0.3)],
+    bekci: (a, b) => [P(cy(0.23, 0.19, 0.07, 22), a, 0, 1.87, 0), P(cy(0.19, 0.19, 0.07, 22), a, 0, 1.81, 0), P(bx(0.14, 0.02, 0.24, 0.01), '#101218', 0.17, 1.79, 0), P(sp(0.035, 10), b, 0.2, 1.86, 0), P(cy(0.07, 0.08, 0.16, 12), '#ffd27a', 0.5, 0.92, -0.24), P(cy(0.09, 0.09, 0.02, 12), '#2a2c33', 0.5, 1.01, -0.24)],
+    camasirci: (a, b) => [P(sp(0.2, 18).scale(1, 0.85, 1.05), b, -0.03, 1.73, 0), P(bx(0.03, 0.66, 0.34, 0.01), b, 0.27, 0.92, 0), P(cy(0.23, 0.18, 0.22, 18), '#a98652', 0.44, 0.98, 0), P(sp(0.19, 12).scale(1, 0.5, 1), '#ffffff', 0.44, 1.1, 0)],
+    piyanist: (a, b) => [P(cy(0.15, 0.15, 0.27, 22), a, 0, 1.94, 0), P(cy(0.24, 0.24, 0.025, 24), a, 0, 1.81, 0), P(cy(0.153, 0.153, 0.05, 22), '#8a2f35', 0, 1.85, 0), P(bx(0.03, 0.4, 0.16, 0.01), b, 0.25, 1.22, 0), P(bx(0.04, 0.05, 0.14, 0.01), '#8a2f35', 0.265, 1.41, 0)],
+    ayna: (a, b) => [P(bx(0.05, 0.46, 0.34, 0.02), '#c79a45', 0.2, 1.66, 0), P(bx(0.03, 0.38, 0.27), '#dfeaf0', 0.225, 1.66, 0), ...[0, 1, 2, 3, 4].map((i) => P(new T.OctahedronGeometry(0.07 + (i % 2) * 0.03), b, Math.cos(i * 1.26) * 0.48, 1.2 + (i % 3) * 0.28, Math.sin(i * 1.26) * 0.48))],
+    golge: (a) => [P(lathe([[0.02, 1.98], [0.17, 1.86], [0.235, 1.65], [0.26, 1.48]], 24), a, -0.03, 0, 0)],
+    yolcu: (a, b) => [P(cy(0.27, 0.27, 0.025, 26), b, 0, 1.8, 0), P(cy(0.15, 0.18, 0.16, 22), b, 0, 1.88, 0), P(bx(0.42, 0.32, 0.13, 0.04), '#7a4a2c', 0.12, 0.78, 0.36), P(bx(0.44, 0.03, 0.14), '#c79a45', 0.12, 0.84, 0.36), P(lathe([[0.2, 1.52], [0.24, 1.44], [0.22, 1.38]], 20), '#a8323a', 0, 0, 0)],
+  };
+
+  class Ghost {
+    constructor(kind) {
+      const id = HO.GHOSTS[kind].id, [a, b] = TONE[id], g = this.g = new T.Group(), pale = id === 'golge' ? '#25233a' : '#c9d6da'; this.kid = id === 'cocuk'; this.U = { uT: { value: 0 }, uA: { value: 0 } };
+      const m = this.m = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, transparent: true, side: T.DoubleSide, emissive: '#0b1320' }); m.onBeforeCompile = (s) => { Object.assign(s.uniforms, this.U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uT;varying float vY;').replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat lo=smoothstep(1.,.0,position.y);transformed.x+=sin(uT*3.+position.y*5.+position.z*4.)*.07*lo-lo*lo*.16;transformed.z+=cos(uT*2.6+position.y*4.+position.x*5.)*.07*lo;vY=position.y;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uA;varying float vY;').replace('#include <opaque_fragment>', 'float fr=pow(1.-abs(dot(normalize(vViewPosition),normal)),2.2);outgoingLight+=vec3(.42,.62,.95)*fr*.9+diffuseColor.rgb*.16;diffuseColor.a=uA*smoothstep(.02,.55,vY)*(.8+.2*fr);\n#include <opaque_fragment>'); };
+      const robe = lathe([[0.4, 0.05], [0.37, 0.3], [0.3, 0.65], [0.235, 1.0], [0.25, 1.28], [0.2, 1.46], [0.09, 1.52]]), rp = robe.attributes.position; for (let i = 0; i < rp.count; i++) if (rp.getY(i) < 0.2) rp.setY(i, rp.getY(i) + 0.13 * Math.abs(Math.sin(Math.atan2(rp.getZ(i), rp.getX(i)) * 4.5)));
+      const arm = (z) => [P(cy(0.05, 0.085, 0.42, 12), a, 0.2, 1.24, z * 0.25, 0, 0, 1.15), P(cy(0.035, 0.045, 0.26, 10), pale, 0.49, 1.35, z * 0.25, 0, 0, 1.35), ...[-1, 0, 1].map((q) => P(cy(0.006, 0.014, 0.17, 6), pale, 0.68, 1.37 - Math.abs(q) * 0.01, z * 0.25 + q * 0.035, 0, -q * 0.22, 1.62))];
+      const body = merge([P(robe, a), P(cy(0.06, 0.07, 0.12, 12), pale, 0, 1.53, 0), P(sp(0.185, 24).scale(0.94, 1.12, 0.92), pale, 0, 1.67, 0), P(sp(0.2, 20).scale(0.95, 0.95, 1.02), id === 'gelin' ? '#3a2c3a' : id === 'piyanist' || id === 'asci' ? '#8d8f98' : '#1d1a22', -0.045, 1.725, 0), ...arm(1), ...arm(-1), ...EXTRA[id](a, b)]), q = new T.Mesh(body, m); q.castShadow = true; q.renderOrder = 4; g.add(q);
+      const hole = new T.MeshBasicMaterial({ color: '#030308', transparent: true }), eye = this.em = new T.MeshBasicMaterial({ color: new T.Color(id === 'golge' ? '#b9c8ff' : '#ff5a3c').multiplyScalar(3.2), transparent: true }); this.hm = hole;
+      if (id !== 'ayna') { for (const z of [-0.066, 0.066]) { const h = new T.Mesh(sp(0.047, 12), hole); h.position.set(0.148, 1.695, z); h.scale.set(0.5, 1.15, 0.9); const e = new T.Mesh(sp(0.014, 8), eye); e.position.set(0.176, 1.69, z * 0.98); h.renderOrder = e.renderOrder = 5; g.add(h, e); } const mo = this.mo = new T.Mesh(sp(0.05, 12), hole); mo.position.set(0.156, 1.575, 0); mo.scale.set(0.4, 1.1, 0.75); mo.renderOrder = 5; g.add(mo); }
+      this.L = new T.PointLight('#7fa8ff', 0, 5.5, 1.6); this.L.position.set(0.3, 1.5, 0); g.add(this.L); if (this.kid) g.scale.setScalar(0.72); this.a = 0; this.t = 0; g.visible = false;
+    }
+    /** show 0..1 istenen görünürlük, hunt av kipinde mi */
+    update(dt, show, hunt, h) { this.t += dt; this.U.uT.value = this.t; this.a = K.damp(this.a, show, show > this.a ? 7 : 3, dt); const v = this.a * (hunt ? 0.93 + 0.07 * Math.sin(this.t * 31) : 0.7 + 0.18 * Math.sin(this.t * 9)); this.U.uA.value = v; this.em.opacity = this.hm.opacity = this.a; this.g.visible = this.a > 0.02; this.L.intensity = this.a * (hunt ? 5.5 : 2.6); if (hunt) this.L.color.set('#ff5a46'); else this.L.color.set('#7fa8ff'); this.g.rotation.y = -h; this.g.position.y = 0.06 + Math.sin(this.t * 2.2) * 0.05; if (this.mo) this.mo.scale.y = hunt ? 1.9 + 0.4 * Math.sin(this.t * 6) : 1.1; }
+  }
+  HO.Ghost = Ghost;
+})(window);

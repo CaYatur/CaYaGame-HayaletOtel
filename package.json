@@ -1,0 +1,13 @@
+{
+  "name": "cayagame-hayalet-otel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hayalet Otel / Ghost Hotel: game.cayadev.com için 1-4 kişilik 3D korku oyunu",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
